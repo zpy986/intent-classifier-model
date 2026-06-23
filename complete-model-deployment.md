@@ -23,6 +23,7 @@ For an ALB you must provide at least two subnets in different Availability Zones
 
 ```
 aws ec2 create-vpc --cidr-block 10.10.0.0/16 --query 'Vpc.VpcId' --output text --region $AWS_REGION
+export VPC_ID = "your ID"
 ```
 
 Save the returned VPC id in VPC_ID.
@@ -31,12 +32,14 @@ Save the returned VPC id in VPC_ID.
 
 ```
 aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.10.1.0/24 --availability-zone ${AWS_REGION}a --query 'Subnet.SubnetId' --output text --region $AWS_REGION
+export SUBNET_ID1 = "your subnetID"
 ```
 
 save as SUBNET_ID1
 
 ```
 aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.10.2.0/24 --availability-zone ${AWS_REGION}b --query 'Subnet.SubnetId' --output text --region $AWS_REGION
+export SUBNET_ID2 = "your subnetID"
 ```
 
 save as SUBNET_ID2
@@ -45,6 +48,7 @@ save as SUBNET_ID2
 
 ```
 aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text --region $AWS_REGION
+export IGW_ID = "your IGW_ID"
 ```
 
 save as IGW_ID
@@ -57,6 +61,7 @@ aws ec2 attach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID -
 
 ```
 aws ec2 create-route-table --vpc-id $VPC_ID --query 'RouteTable.RouteTableId' --output text --region $AWS_REGION
+export RTB_ID = "your RTB_ID"
 ```
 
 save as RTB_ID
@@ -127,6 +132,7 @@ aws ec2 create-launch-template \
 
 ```
 aws elbv2 create-target-group --name mlops-target-group --protocol HTTP --port 80 --vpc-id $VPC_ID --health-check-protocol HTTP --health-check-path /health --matcher HttpCode=200 --region $AWS_REGION
+export TARGET_GROUP_ARN = 
 ```
 
 Save target group arn from output as TARGET_GROUP_ARN.
